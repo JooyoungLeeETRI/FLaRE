@@ -263,99 +263,81 @@ footer p { margin: 0 0 0.6rem; }
   transform: translateX(-50%);
 }
 
-/* Rows of figures that share one caption. */
-.fig-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin: 1.75rem 0;
+/* ---------- comparison slider ----------
+   Two images stacked; the right-hand one is clipped at --p. A transparent
+   range input covers the stage, so dragging, touch and the keyboard all work
+   without any pointer-tracking code. */
+
+.cmp { margin: 1.75rem 0; }
+.cmp-stage {
+  position: relative;
+  --p: 50%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+  line-height: 0;
+  user-select: none;
 }
-.fig-row--3 { grid-template-columns: repeat(3, 1fr); }
-.fig-row--wide-right { grid-template-columns: 38fr 55fr; }
-.fig-row .fig { margin: 0; }
-.fig-row .fig figcaption {
-  padding: 0.5rem 0.3rem 0.6rem;
-  text-align: center;
-  font-size: 0.8rem;
+.cmp-stage img { display: block; width: 100%; height: auto; }
+.cmp-stage .cmp-b {
+  position: absolute; inset: 0; height: 100%;
+  clip-path: inset(0 0 0 var(--p));
 }
-
-@media (max-width: 680px) {
-  .fig-row, .fig-row--3, .fig-row--wide-right { grid-template-columns: 1fr; }
+.cmp-line {
+  position: absolute; top: 0; bottom: 0; left: var(--p);
+  width: 2px; margin-left: -1px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.35);
+  pointer-events: none;
 }
-
-/* ---------- field-magnitude explorer ----------
-   Sits on the same white card as the figures, so one palette is validated
-   once and the whole page reads as one surface. */
-
-#eta-explorer { padding: 1.1rem 1.1rem 0.9rem; }
-
-.knob-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.4rem;
-  margin-bottom: 0.5rem;
+.cmp-line::after {
+  content: "\2194";
+  position: absolute; top: 50%; left: 50%;
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; background: #fff; color: #15171c;
+  font: 600 16px/34px var(--sans); text-align: center;
+  box-shadow: 0 1px 6px rgba(0,0,0,.45);
 }
-
-.knob-protos { display: inline-flex; border: 1px solid #d9dce4; border-radius: 999px; overflow: hidden; }
-.knob-proto {
-  appearance: none;
-  border: 0;
-  background: #fff;
-  color: #4a5061;
-  font: inherit;
-  font-size: 0.86rem;
-  padding: 0.32rem 0.95rem;
-  cursor: pointer;
+.cmp-tag {
+  position: absolute; top: 10px;
+  padding: 0.2rem 0.55rem; border-radius: 6px;
+  background: rgba(0,0,0,.62); color: #fff;
+  font: 500 0.8rem/1.4 var(--sans);
+  pointer-events: none;
 }
-.knob-proto + .knob-proto { border-left: 1px solid #d9dce4; }
-.knob-proto.is-on { background: #15171c; color: #fff; }
-
-.knob-slider { display: flex; align-items: center; gap: 0.7rem; flex: 1 1 15rem; }
-.knob-eta { font-size: 0.86rem; color: #4a5061; white-space: nowrap; }
-.knob-eta b { font-family: var(--mono); font-size: 0.95rem; color: #15171c; }
-.knob-slider input[type="range"] { flex: 1; min-width: 8rem; accent-color: #b4530a; }
-
-.knob-note { margin: 0 0 0.9rem; font-size: 0.8rem; color: #767d91; }
-
-.knob-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin-bottom: 1rem; }
-.tile {
-  background: #f6f7f9;
-  border: 1px solid #e4e6ec;
-  border-radius: 8px;
-  padding: 0.6rem 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
+.cmp-tag-l { left: 10px; }
+.cmp-tag-r { right: 10px; }
+.cmp-tag b { font-family: var(--mono); font-weight: 600; }
+.cmp-range {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y;
 }
-.tl { font-size: 0.74rem; letter-spacing: 0.03em; text-transform: uppercase; color: #767d91; }
-.tv { font-family: var(--mono); font-size: 1.12rem; font-weight: 600; color: #15171c; }
-.d  { font-size: 0.76rem; }
-.d.up   { color: #0f6b3f; }
-.d.down { color: #a3341f; }
-.d.flat { color: #767d91; }
+.cmp-stage.is-loading .cmp-tag-r { opacity: .55; }
 
-.knob-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.knob-panel { margin: 0; }
-.knob-panel figcaption {
-  font-size: 0.78rem;
-  color: #4a5061;
-  margin-bottom: 0.25rem;
+.cmp-opts { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; justify-content: center; }
+.opt {
+  appearance: none; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 0.86rem; padding: 0.3rem 0.85rem;
 }
-.knob-panel .key { font-weight: 600; white-space: nowrap; }
-.knob-panel svg { display: block; width: 100%; height: auto; }
+.opt small { color: var(--muted); font-family: var(--mono); font-size: 0.76rem; margin-left: 0.3rem; }
+.opt.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.opt.is-on small { color: inherit; opacity: .75; }
 
-.knob-fallback { color: #4a5061; font-size: 0.88rem; margin: 0.5rem 0; }
-
-/* data table behind a disclosure */
-.dwrap { margin: -0.5rem 0 1.75rem; font-size: 0.82rem; }
-.dwrap summary { cursor: pointer; color: var(--accent); }
-.dtab { border-collapse: collapse; width: 100%; margin-top: 0.8rem; font-family: var(--mono); font-size: 0.74rem; }
-.dtab th, .dtab td { border-bottom: 1px solid var(--line); padding: 0.3rem 0.4rem; text-align: right; }
-.dtab th:first-child, .dtab td:first-child { text-align: left; }
-.dtab th { color: var(--muted); font-weight: 600; white-space: nowrap; }
-
-@media (max-width: 680px) {
-  .knob-charts { grid-template-columns: 1fr; }
-  .knob-stats  { grid-template-columns: 1fr; }
+.eta-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem;
+  margin-top: 0.9rem;
 }
+.eta-ctl { flex: 1 1 16rem; }
+.eta-ctl input { width: 100%; accent-color: var(--accent); }
+.eta-ticks { display: flex; justify-content: space-between; font: 0.72rem var(--mono); color: var(--muted); }
+.eta-read { font-size: 0.95rem; color: var(--ink-2); white-space: nowrap; }
+.eta-read b { font-family: var(--mono); color: var(--ink); }
+
+.lead { font-size: 1.08rem; color: var(--ink); }
+details.abs summary { cursor: pointer; color: var(--accent); font-size: 0.92rem; }
+details.abs p { color: var(--ink-2); margin-top: 0.8rem; font-size: 0.95rem; }
+
+/* Never show a reconstruction larger than its own pixels on a 1x display. */
+.cmp.fig--wide { width: min(1024px, calc(100vw - 32px)); }
+.cmp-stage { margin: 0 auto; }

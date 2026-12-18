@@ -74,35 +74,12 @@ class Asset:
 # --------------------------------------------------------------------------
 
 MANIFEST: list[Asset] = [
-    # --- pure vector: plots and curves -------------------------------------
-    Asset("rd_lpips.pdf", "svg", note="RD, LPIPS"),
-    Asset("rd_fid.pdf", "svg", note="RD, FID"),
-    Asset("rd_psnr.pdf", "svg", note="RD, PSNR"),
-    Asset("rd_dists.pdf", "svg", note="RD, DISTS"),
-    Asset("roi_rd_inregion.pdf", "svg", note="in-region RD"),
-    Asset("roi_rd_total.pdf", "svg", note="whole-image RD"),
-    Asset("bdrate_radar.pdf", "svg", note="BD-rate radar"),
-    Asset("subjective_mos_small.pdf", "svg", note="subjective MOS"),
-    Asset("excess_terciles_main.pdf", "svg", note="MOS gain by excess tercile"),
-    Asset("task_face.pdf", "svg", note="task metric, faces"),
-    Asset("task_plate_small.pdf", "svg", note="task metric, plates"),
-    Asset("task_logo_small.pdf", "svg", note="task metric, logos"),
-
-    # --- raster-bearing: lossless PNG only ---------------------------------
-    # Widths are chosen so the fine crops stay legible at 2x on an 800-1100 px
-    # column. Anything carrying codec output stays here, never in webp.
-    Asset("teaser_mit.pdf", "png", 2000, "teaser; codec output"),
-    Asset("qualitative_best.pdf", "png", 2400, "qualitative comparison; codec output"),
+    # The page shows only what carries the core idea; everything else is in the paper.
     Asset("architecture.pdf", "png", 2000, "architecture diagram"),
-    Asset("attention_preprocessing.pdf", "png", 1600, "field preprocessing"),
-    Asset("field_gallery.pdf", "png", 1400, "task-driven field gallery"),
-    Asset("scale_maps.pdf", "png", 1600, "scale maps"),
-
-    # --- a screenshot: lossless webp --------------------------------------
-    # Measured at q=90 this lands at 42.6 dB with a max absolute error of 55,
-    # i.e. visible ringing on the UI text, to save 262 kB out of a ~7 MB page.
-    # Not a trade worth making; lossless webp still beats PNG (335 vs 474 kB).
-    Asset("dsis_screenshot.png", "webp", 1400, "DSIS study UI", lossless=True),
+    # Vector source, but shipped as PNG so it is rendered by the same path as the paper's PDF.
+    Asset("subjective_mos_small.pdf", "png", 1200, "subjective MOS"),
+    # Not shown on the page itself; the social card is composed from it.
+    Asset("teaser_mit.pdf", "png", 2000, "teaser; codec output; source of the social card"),
 ]
 
 WEBP_QUALITY = 90
