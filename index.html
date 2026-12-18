@@ -86,6 +86,59 @@
     on average than either competitor.</p>
   </section>
 
+  <section id="knob">
+    <h2>Turn the knob</h2>
+
+    <p>&eta; scales the field. It is an <b>inference-time control</b>: every point below comes
+    from the <em>same</em> checkpoint, with nothing retrained and nothing about the field sent to
+    the decoder. At &eta;&#8201;=&#8201;0 the codec is at its realism floor; raising it buys
+    source fidelity where the field points.</p>
+
+    <p>On the 40-image subjective-study set, taking the localized field from
+    &eta;&#8201;=&#8201;0 to &eta;&#8201;=&#8201;1 costs
+    <b>+0.0151 bpp</b> and moves PSNR in the attended region by
+    <b>+7.84 dB</b> while the background changes by
+    <b>&minus;0.08 dB</b>. Switch the protocol to
+    <em>uniform</em> &mdash; the same magnitude asked for everywhere &mdash; and the same
+    &eta;&#8201;=&#8201;1 costs 0.5333 bpp, about 26&times;
+    as many bits, because those bits also lift the background by
+    +10.94&#8239;dB.</p>
+
+    <div class="fig" id="eta-explorer">
+      <noscript><p class="knob-fallback">The explorer needs JavaScript. The full measurement
+      table is below.</p></noscript>
+    </div>
+
+    <p class="cap">Measurements on the lam32 rung, 40 images of the subjective-study
+    set, averaged per point. Rate and quality are shown against &eta; on separate panels and never
+    against each other: attended quality read against a whole-image rate axis would be counting
+    bits spent outside the region the metric looks at. Both panels keep a fixed scale across the
+    two protocols.</p>
+
+    <details class="dwrap">
+      <summary>All 17 measured points</summary>
+      <table class="dtab"><thead><tr><th>protocol</th><th>&eta;</th><th>bpp</th><th>attended PSNR</th><th>background PSNR</th><th>attended LPIPS</th><th>background LPIPS</th></tr></thead><tbody>
+      <tr><td>sparse</td><td>0.00</td><td>0.0055</td><td>16.66</td><td>19.69</td><td>0.365</td><td>0.315</td></tr>
+      <tr><td>sparse</td><td>0.01</td><td>0.0055</td><td>16.66</td><td>19.69</td><td>0.365</td><td>0.315</td></tr>
+      <tr><td>sparse</td><td>0.20</td><td>0.0129</td><td>22.01</td><td>19.79</td><td>0.171</td><td>0.303</td></tr>
+      <tr><td>sparse</td><td>0.40</td><td>0.0138</td><td>23.20</td><td>19.73</td><td>0.165</td><td>0.306</td></tr>
+      <tr><td>sparse</td><td>0.60</td><td>0.0160</td><td>23.75</td><td>19.70</td><td>0.158</td><td>0.307</td></tr>
+      <tr><td>sparse</td><td>0.80</td><td>0.0183</td><td>24.20</td><td>19.65</td><td>0.156</td><td>0.308</td></tr>
+      <tr><td>sparse</td><td>1.00</td><td>0.0206</td><td>24.51</td><td>19.61</td><td>0.160</td><td>0.310</td></tr>
+      <tr><td>uniform</td><td>0.00</td><td>0.0055</td><td>16.66</td><td>19.69</td><td>0.365</td><td>0.315</td></tr>
+      <tr><td>uniform</td><td>0.01</td><td>0.0055</td><td>16.66</td><td>19.69</td><td>0.365</td><td>0.315</td></tr>
+      <tr><td>uniform</td><td>0.05</td><td>0.0055</td><td>16.66</td><td>19.69</td><td>0.365</td><td>0.315</td></tr>
+      <tr><td>uniform</td><td>0.10</td><td>0.1283</td><td>23.04</td><td>25.56</td><td>0.103</td><td>0.104</td></tr>
+      <tr><td>uniform</td><td>0.15</td><td>0.1298</td><td>23.70</td><td>26.15</td><td>0.093</td><td>0.097</td></tr>
+      <tr><td>uniform</td><td>0.20</td><td>0.1407</td><td>24.10</td><td>26.44</td><td>0.088</td><td>0.094</td></tr>
+      <tr><td>uniform</td><td>0.40</td><td>0.2299</td><td>26.18</td><td>28.30</td><td>0.058</td><td>0.070</td></tr>
+      <tr><td>uniform</td><td>0.60</td><td>0.3538</td><td>27.53</td><td>29.76</td><td>0.044</td><td>0.054</td></tr>
+      <tr><td>uniform</td><td>0.80</td><td>0.4616</td><td>28.10</td><td>30.40</td><td>0.040</td><td>0.046</td></tr>
+      <tr><td>uniform</td><td>1.00</td><td>0.5333</td><td>28.29</td><td>30.63</td><td>0.038</td><td>0.043</td></tr>
+      </tbody></table>
+    </details>
+  </section>
+
   <section id="method">
     <h2>How it works</h2>
 
@@ -236,10 +289,6 @@
       training and evaluation configurations, and the released checkpoints will be published in the
       <a href="https://github.com/JooyoungLeeETRI/FLaRE">GitHub repository</a>. Watch or star it to
       be notified when it lands.</p>
-      <p>Still to come on this page: an interactive sweep of the field magnitude <i>&eta;</i>,
-      showing message rate move into the attended region while the background holds its realism
-      floor &mdash; from a <em>single</em> checkpoint, because <i>&eta;</i> is an inference-time
-      control.</p>
     </div>
   </section>
 
@@ -265,6 +314,8 @@
   <p class="contact">Contact: <a href="mailto:leejy1003@etri.re.kr">leejy1003@etri.re.kr</a>,
   <a href="mailto:duddnd7575@khu.ac.kr">duddnd7575@khu.ac.kr</a></p>
 </footer>
+
+<script src="eta.js"></script>
 
 </body>
 </html>
