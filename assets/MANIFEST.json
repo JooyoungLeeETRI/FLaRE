@@ -138,6 +138,18 @@
       ]
     },
     {
+      "out": "social.png",
+      "src": "teaser_mit.png",
+      "kind": "png",
+      "src_sha256": "b4abfad61c824924599bae20fd1c8566e2c77e0bdf609e4356622f5e9b46caa7",
+      "bytes": 999863,
+      "size": [
+        1200,
+        630
+      ],
+      "note": "social card, letterboxed from the teaser"
+    },
+    {
       "out": "subjective_mos_small.svg",
       "src": "subjective_mos_small.pdf",
       "kind": "svg",

@@ -107,6 +107,13 @@ MANIFEST: list[Asset] = [
 
 WEBP_QUALITY = 90
 
+# The social-card image, composed from the teaser after it is built. Link
+# previews are cropped to roughly 1.91:1; the teaser is wider than that, so it
+# is letterboxed rather than cropped -- cutting it would drop the very crops
+# the figure exists to show.
+SOCIAL = {"from": "teaser_mit.png", "out": "social.png", "size": (1200, 630),
+          "bg": (255, 255, 255)}
+
 
 # --------------------------------------------------------------------------
 
@@ -186,6 +193,24 @@ def build_raster(asset: Asset, src: Path, dst: Path, tmp: Path) -> None:
         img.save(dst, format="WEBP", quality=WEBP_QUALITY, method=6)
     else:
         raise RuntimeError(f"unknown kind {asset.kind!r}")
+
+
+def build_social(out: Path) -> dict | None:
+    src = out / SOCIAL["from"]
+    if not src.exists():
+        return None
+    w, h = SOCIAL["size"]
+    card = Image.new("RGB", (w, h), SOCIAL["bg"])
+    with Image.open(src) as im:
+        im = im.convert("RGB")
+        scale = min(w / im.width, h / im.height)
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+        card.paste(im, ((w - im.width) // 2, (h - im.height) // 2))
+    dst = out / SOCIAL["out"]
+    card.save(dst, format="PNG", optimize=True)
+    return {"out": SOCIAL["out"], "src": SOCIAL["from"], "kind": "png",
+            "src_sha256": sha256(src), "bytes": dst.stat().st_size,
+            "size": [w, h], "note": "social card, letterboxed from the teaser"}
 
 
 def audit(figs: Path) -> int:
@@ -274,6 +299,12 @@ def main() -> int:
         built += 1
         dims = "x".join(map(str, rec.get("size", []))) or "vector"
         print(f"  built    {a.out:<34} {dims:>12}  {rec['bytes']/1e6:6.2f} MB")
+
+    card = build_social(out)
+    if card:
+        records = [r for r in records if r["out"] != card["out"]] + [card]
+        print(f"  built    {card['out']:<34} "
+              f"{'x'.join(map(str, card['size'])):>12}  {card['bytes']/1e6:6.2f} MB")
 
     shutil.rmtree(tmp, ignore_errors=True)
     records.sort(key=lambda r: r["out"])
