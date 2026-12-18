@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLaRE — Fidelity Where You Look, Realism Everywhere</title>
+<meta name="description" content="FLaRE is a one-step generative image codec that adds fidelity on top of a realism floor according to a continuous spatial fidelity-need field. Accepted at ICLR 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FLaRE — Fidelity Where You Look, Realism Everywhere">
+<meta property="og:description" content="A one-step generative image codec that adds fidelity on top of a realism floor according to a continuous spatial fidelity-need field. ICLR 2027.">
+<meta property="og:url" content="https://jooyoungleeetri.github.io/FLaRE/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="venue">Accepted as a conference paper at <strong>ICLR 2027</strong></p>
+
+    <h1 class="title">Fidelity Where You Look, Realism Everywhere</h1>
+    <p class="subtitle">Attention-Guided Additive Fidelity Allocation for Generative Image Compression</p>
+
+    <p class="authors">
+      <span class="author">Jooyoung Lee<sup>1,&#42;</sup></span>
+      <span class="author">Yeongwoong Kim<sup>2,&#42;</sup></span>
+      <span class="author">Hui Yong Kim<sup>2</sup></span>
+      <span class="author">Seong-Jun Bae<sup>1</sup></span>
+      <span class="author">Jungwon Kang<sup>1</sup></span>
+    </p>
+    <p class="affil">
+      <span><sup>1</sup>Electronics and Telecommunications Research Institute, Republic of Korea</span>
+      <span><sup>2</sup>Kyung Hee University, Republic of Korea</span>
+    </p>
+    <p class="equal"><sup>&#42;</sup>Equal contribution.</p>
+
+    <nav class="links" aria-label="Paper resources">
+      <span class="btn btn-off" aria-disabled="true" title="The arXiv identifier is assigned when arXiv announces the submission. This link will be enabled then.">
+        <span class="btn-ico" aria-hidden="true">&#128196;</span>Paper (arXiv)<span class="soon">soon</span>
+      </span>
+      <a class="btn" href="https://openreview.net/forum?id=lDD8AxQODB">
+        <span class="btn-ico" aria-hidden="true">&#9998;</span>OpenReview
+      </a>
+      <a class="btn" href="https://github.com/JooyoungLeeETRI/FLaRE">
+        <span class="btn-ico" aria-hidden="true">&#60;&#47;&#62;</span>Code
+      </a>
+      <span class="btn btn-off" aria-disabled="true" title="Checkpoints are not hosted yet. This link will be enabled when the weights and their checksums are published.">
+        <span class="btn-ico" aria-hidden="true">&#9679;</span>Weights<span class="soon">soon</span>
+      </span>
+      <a class="btn" href="#citation">
+        <span class="btn-ico" aria-hidden="true">&#8220;</span>BibTeX
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="abstract">
+    <h2>Abstract</h2>
+    <p>Generative image codecs produce realistic reconstructions, but spatially uniform distortion
+    pricing cannot distinguish a harmless plausible substitution from the loss of source-specific
+    detail in a face or a word. We introduce FLaRE, a one-step generative codec that adds fidelity
+    on top of a realism floor according to a continuous spatial fidelity-need field. FLaRE spatially
+    extends rate&ndash;distortion&ndash;perception (RDP) optimization and decomposes its objective into
+    the baseline realism-codec objective and an excess-fidelity allocation problem. A training-only
+    auxiliary decoder makes a dedicated message latent carry the requested source evidence without
+    imposing strong local regression on the delivered reconstruction. Field-conditioned latent
+    gating and scaling control where and how much message rate is spent; no field is transmitted,
+    and the one-step decoding path does not vary with the field. Because the floor objective is
+    retained from the realism codec, FLaRE at zero excess remains competitive with it. Experiments
+    show that message rate is spatially allocated where the field points, grows monotonically with
+    its magnitude, and improves fidelity in the requested region without harming the background.
+    For perceived quality, we instantiate the field with off-the-shelf predicted attention,
+    motivated by fixation analysis showing that attention concentrates on faces, text, and other
+    information-bearing content. In a subjective quality assessment with 37 observers, FLaRE
+    improves MOS by 0.29&ndash;0.57 over OneDC and AEIC-ME, and at least 35 observers rated it higher
+    on average than either competitor.</p>
+  </section>
+
+  <section id="status">
+    <div class="notice">
+      <h2>Code and weights are coming soon</h2>
+      <p>The implementation, the field construction, the real-bitstream coding pipeline, the
+      training and evaluation configurations, and the released checkpoints will be published in the
+      <a href="https://github.com/JooyoungLeeETRI/FLaRE">GitHub repository</a>. Watch or star it to
+      be notified when it lands.</p>
+      <p>This page is being built alongside the release. Still to come here:</p>
+      <ul>
+        <li>An interactive sweep of the field magnitude <em>&eta;</em>, showing message rate move
+          into the attended region while the background holds its realism floor &mdash; from a
+          <em>single</em> checkpoint, because <em>&eta;</em> is an inference-time control.</li>
+        <li>Qualitative reconstructions against the baselines, at matched rate.</li>
+        <li>The task-driven field gallery: faces, text, plates, logos.</li>
+        <li>Rate&ndash;distortion and subjective-study results.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="citation">
+    <h2>Citation</h2>
+    <pre><code>@inproceedings{flare2027,
+  title     = {Fidelity Where You Look, Realism Everywhere: Attention-Guided Additive
+               Fidelity Allocation for Generative Image Compression},
+  author    = {Lee, Jooyoung and Kim, Yeongwoong and Kim, Hui Yong and
+               Bae, Seong-Jun and Kang, Jungwon},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=lDD8AxQODB}
+}</code></pre>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>This work was supported by an internal fund/grant of the Electronics and Telecommunications
+  Research Institute (ETRI) [26YC1100, Development of fundamental technology for next-generation
+  media coding and transmission standards].</p>
+  <p class="contact">Contact: <a href="mailto:leejy1003@etri.re.kr">leejy1003@etri.re.kr</a>,
+  <a href="mailto:duddnd7575@khu.ac.kr">duddnd7575@khu.ac.kr</a></p>
+</footer>
+
+</body>
+</html>
