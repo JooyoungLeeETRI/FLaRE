@@ -56,6 +56,14 @@
 
 <main class="wrap">
 
+  <figure class="fig fig--wide" id="teaser">
+    <a href="assets/teaser_mit.png"><img src="assets/teaser_mit.png" alt="Reconstructions of a crowded scene by eight codecs, with face and text crops enlarged beside each row." width="2000" height="838"></a>
+    <figcaption><b>Qualitative comparison</b> against VTM, DiffC, PerCo (SD) in its public
+    SD-based reimplementation, OneDC, DiT-IC and AEIC-ME. FLaRE preserves information-bearing
+    regions such as faces and text far better, where the others blur or fabricate them. White
+    boxes mark the displayed crops in the left-hand GT/FLaRE split; each row reports bpp.</figcaption>
+  </figure>
+
   <section id="abstract">
     <h2>Abstract</h2>
     <p>Generative image codecs produce realistic reconstructions, but spatially uniform distortion
@@ -78,6 +86,149 @@
     on average than either competitor.</p>
   </section>
 
+  <section id="method">
+    <h2>How it works</h2>
+
+    <p>FLaRE spatially extends rate&ndash;distortion&ndash;perception optimization and decomposes
+    its objective into the baseline realism-codec objective and an <em>excess-fidelity allocation</em>
+    problem. The realism floor is kept as it is; what the field asks for is added on top of it.</p>
+
+    <figure class="fig fig--wide">
+      <a href="assets/architecture.png"><img src="assets/architecture.png" alt="Block diagram of the FLaRE encoder, latent split, and one-step decoder." width="2001" height="681" loading="lazy"></a>
+      <figcaption><b>FLaRE architecture overview.</b> The excess fidelity-need field scales and
+      gates the message latent, the base latent is coded unchanged, and the fixed one-step decoder
+      renders the reconstruction. Flame and snowflake icons mark trained and frozen modules.</figcaption>
+    </figure>
+
+    <p>A training-only auxiliary decoder makes a dedicated <em>message latent</em> carry the
+    requested source evidence, without imposing strong local regression on the delivered
+    reconstruction. Field-conditioned latent gating and scaling then control where and how much
+    message rate is spent.</p>
+
+    <p><b>No field is transmitted, and the one-step decoding path does not vary with the field.</b>
+    Because the floor objective is retained from the realism codec, FLaRE at zero excess remains
+    competitive with it.</p>
+
+    <figure class="fig fig--wide">
+      <a href="assets/scale_maps.png"><img src="assets/scale_maps.png" alt="Per-image panels showing the source, the fidelity-need field, the activation mask, encoder and decoder scale maps, and message bits per latent cell." width="1601" height="675" loading="lazy"></a>
+      <figcaption><b>Scale maps on two study images.</b> Columns: source; the excess
+      fidelity-need field; the activation mask; the encoder-side scale map and its decoder-side
+      estimate, averaged over the message channels; and message bits per latent cell. Colour
+      scales are per panel.</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <img src="assets/roi_rd_total.svg" alt="In-region quality against total rate for four region-conditioning designs." loading="lazy" width="641" height="136">
+      <figcaption><b>Controlled comparison of region-conditioning designs</b>: in-region quality
+      against total rate, study set.</figcaption>
+    </figure>
+  </section>
+
+  <section id="field">
+    <h2>The field is an input, not a decision the codec makes</h2>
+
+    <p>The excess fidelity-need field is supplied from outside the codec. For perceived quality we
+    instantiate it with off-the-shelf predicted attention, motivated by fixation analysis showing
+    that attention concentrates on faces, text, and other information-bearing content &mdash; but
+    nothing in the codec requires that choice.</p>
+
+    <figure class="fig">
+      <a href="assets/field_gallery.png"><img src="assets/field_gallery.png" alt="Grid of study images, each with its excess fidelity-need field at a low and a high rate point." width="1400" height="1422" loading="lazy"></a>
+      <figcaption><b>Study images and their excess fidelity-need fields, grouped by excess-rate
+      share.</b> For each image: the source, the excess field at the low-rate point, and at the
+      high-rate point (both normalized by <i>&eta;</i><sup>3</sup>, log colour scale; cyan outlines
+      mark the active latent cells). The label gives the excess-rate share at the low&#8201;/&#8201;high
+      rate point.</figcaption>
+    </figure>
+
+    <figure class="fig fig--wide">
+      <a href="assets/attention_preprocessing.png"><img src="assets/attention_preprocessing.png" alt="Three rows showing an attention map passing through the preprocessing stages into a fidelity-need field." width="1601" height="630" loading="lazy"></a>
+      <figcaption><b>Attention-map preprocessing used for the subjective-study stimuli.</b>
+      Columns follow the preprocessing stages, ending in the excess fidelity-need field and its
+      active latent cells (cyan). The rows are a concentrated, a multi-peak, and a diffuse
+      prediction.</figcaption>
+    </figure>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+
+    <div class="fig-row">
+      <figure class="fig">
+        <img src="assets/rd_lpips.svg" alt="Rate-LPIPS curves for FLaRE and competing codecs." loading="lazy" width="323" height="256">
+        <figcaption>LPIPS</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/rd_fid.svg" alt="Rate-FID curves for FLaRE and competing codecs." loading="lazy" width="323" height="256">
+        <figcaption>FID</figcaption>
+      </figure>
+    </div>
+    <p class="cap">Per-metric rate&ndash;quality curves on the 40-image subjective set, with FLaRE
+    as the anchor (red).</p>
+
+    <figure class="fig">
+      <img src="assets/bdrate_radar.svg" alt="Radar chart of competitors' BD-rate relative to FLaRE across metrics." loading="lazy" width="1091" height="677">
+      <figcaption><b>BD-rate radar with FLaRE as the anchor</b>: each axis is a competitor's
+      BD-rate relative to FLaRE, so the red ring is parity and FLaRE-advantage lies toward the
+      centre. The subjective axis exists only for AEIC-ME and OneDC (solid). &ldquo;&#42;&rdquo;
+      marks axes whose quality ranges do not overlap.</figcaption>
+    </figure>
+
+    <div class="fig-row fig-row--3">
+      <figure class="fig">
+        <img src="assets/task_plate_small.svg" alt="Rate versus plate recognition." loading="lazy" width="547" height="403">
+        <figcaption>Plate (smallest 100)</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/task_logo_small.svg" alt="Rate versus logo recognition." loading="lazy" width="547" height="403">
+        <figcaption>Logo (smallest 100)</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/task_face.svg" alt="Rate versus face recognition on COCO." loading="lazy" width="547" height="403">
+        <figcaption>Face (COCO)</figcaption>
+      </figure>
+    </div>
+    <p class="cap"><b>Rate vs.&nbsp;downstream recognition</b> for FLaRE (three <i>&lambda;</i>
+    operating points, <i>&eta;</i> sweep; open marker = realism floor <i>&eta;</i>&#8202;=&#8202;0)
+    against rate-matched AEIC-ME, OneDC, MS-ILLM, and VTM. FLaRE reaches recognition at far lower
+    rate on the small-region tasks.</p>
+
+    <figure class="fig fig--wide">
+      <a href="assets/qualitative_best.png"><img src="assets/qualitative_best.png" alt="Reconstructions by each codec at the subjective-study rates, with bpp, PSNR and MOS below each." width="2401" height="562" loading="lazy"></a>
+      <figcaption><b>Reconstructions at the study rates</b> (bpp / PSNR / MOS, and the MOS gap to
+      FLaRE). Each codec is shown at its operating point closest to FLaRE's rate; the MOS gap of
+      the three codecs without a subjective point is marked n/a.</figcaption>
+    </figure>
+  </section>
+
+  <section id="subjective">
+    <h2>Subjective study</h2>
+
+    <p>In a subjective quality assessment with <b>37 observers</b>, FLaRE improves MOS by
+    <b>0.29&ndash;0.57</b> over OneDC and AEIC-ME, and at least <b>35 of the 37</b> rated it higher
+    on average than either competitor.</p>
+
+    <div class="fig-row fig-row--wide-right">
+      <figure class="fig">
+        <img src="assets/subjective_mos_small.svg" alt="MOS and z-scores for each codec at two matched rates, with confidence intervals." loading="lazy" width="263" height="102">
+        <figcaption>(a)</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="assets/excess_terciles_main.svg" alt="MOS differences split into terciles of FLaRE's excess-bit share." loading="lazy" width="394" height="106">
+        <figcaption>(b)</figcaption>
+      </figure>
+    </div>
+    <p class="cap"><b>Subjective quality evaluation results.</b> (a) MOS and <i>z</i>-scores at the
+    two matched rates (shaded), with 95% confidence intervals. (b) The same two points per codec,
+    split into terciles of the share of FLaRE's bits spent on the excess field.</p>
+
+    <figure class="fig">
+      <img src="assets/dsis_screenshot.webp" alt="The DSIS rating screen: reference on the left, reconstruction under test on the right, five-grade scale below." width="1400" height="591" loading="lazy">
+      <figcaption><b>DSIS rating screen used in the subjective study.</b> Left: reference; right:
+      reconstruction under test; bottom: the five-grade impairment scale and submit control.</figcaption>
+    </figure>
+  </section>
+
   <section id="status">
     <div class="notice">
       <h2>Code and weights are coming soon</h2>
@@ -85,15 +236,10 @@
       training and evaluation configurations, and the released checkpoints will be published in the
       <a href="https://github.com/JooyoungLeeETRI/FLaRE">GitHub repository</a>. Watch or star it to
       be notified when it lands.</p>
-      <p>This page is being built alongside the release. Still to come here:</p>
-      <ul>
-        <li>An interactive sweep of the field magnitude <em>&eta;</em>, showing message rate move
-          into the attended region while the background holds its realism floor &mdash; from a
-          <em>single</em> checkpoint, because <em>&eta;</em> is an inference-time control.</li>
-        <li>Qualitative reconstructions against the baselines, at matched rate.</li>
-        <li>The task-driven field gallery: faces, text, plates, logos.</li>
-        <li>Rate&ndash;distortion and subjective-study results.</li>
-      </ul>
+      <p>Still to come on this page: an interactive sweep of the field magnitude <i>&eta;</i>,
+      showing message rate move into the attended region while the background holds its realism
+      floor &mdash; from a <em>single</em> checkpoint, because <i>&eta;</i> is an inference-time
+      control.</p>
     </div>
   </section>
 

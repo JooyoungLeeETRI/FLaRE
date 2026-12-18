@@ -215,3 +215,70 @@ footer p { margin: 0 0 0.6rem; }
   body { font-size: 16px; }
   .author + .author::before { content: "\00a0\00b7\00a0"; }
 }
+
+/* ---------- figures ----------
+   Every figure sits on a white card in BOTH themes. Almost all of them are
+   rendered from the paper with a white background, and recolouring scientific
+   figures for dark mode is not something a stylesheet can do honestly. */
+
+.fig {
+  margin: 1.75rem 0;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.75rem 0.75rem 0;
+  overflow: hidden;
+}
+
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.fig a { display: block; line-height: 0; }
+
+.fig figcaption {
+  padding: 0.7rem 0.3rem 0.8rem;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: #4a5061;          /* fixed: the card is white in both themes */
+}
+.fig figcaption b { color: #15171c; font-weight: 650; }
+
+/* A caption that belongs to a row of figures rather than to one of them. */
+.cap {
+  margin: -0.5rem 0 1.75rem;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.cap b { color: var(--ink-2); font-weight: 650; }
+
+/* Wide figures break out of the text column. */
+.fig--wide {
+  width: min(70rem, calc(100vw - 32px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Rows of figures that share one caption. */
+.fig-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.75rem 0;
+}
+.fig-row--3 { grid-template-columns: repeat(3, 1fr); }
+.fig-row--wide-right { grid-template-columns: 38fr 55fr; }
+.fig-row .fig { margin: 0; }
+.fig-row .fig figcaption {
+  padding: 0.5rem 0.3rem 0.6rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 680px) {
+  .fig-row, .fig-row--3, .fig-row--wide-right { grid-template-columns: 1fr; }
+}
