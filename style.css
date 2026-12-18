@@ -339,5 +339,16 @@ details.abs summary { cursor: pointer; color: var(--accent); font-size: 0.92rem;
 details.abs p { color: var(--ink-2); margin-top: 0.8rem; font-size: 0.95rem; }
 
 /* Never show a reconstruction larger than its own pixels on a 1x display. */
-.cmp.fig--wide { width: min(1024px, calc(100vw - 32px)); }
+.cmp.fig--wide {
+  width: min(1024px, calc(100vw - 32px));
+  /* .cmp's own `margin` shorthand comes later in the file than .fig--wide and was resetting this
+     to 0, which left the translate with nothing to cancel and pushed half the slider off-screen. */
+  margin-left: 50%;
+}
 .cmp-stage { margin: 0 auto; }
+
+@media (max-width: 680px) {
+  .cmp-tag { font-size: 0.7rem; top: 6px; max-width: 62%; }
+  .cmp-tag-l { left: 6px; } .cmp-tag-r { right: 6px; }
+  .cmp-tag small { display: none; }
+}
