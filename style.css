@@ -352,3 +352,8 @@ details.abs p { color: var(--ink-2); margin-top: 0.8rem; font-size: 0.95rem; }
   .cmp-tag-l { left: 6px; } .cmp-tag-r { right: 6px; }
   .cmp-tag small { display: none; }
 }
+
+/* contributions */
+.contrib { margin: 0; padding-left: 1.3rem; color: var(--ink-2); }
+.contrib li { margin-bottom: 0.6rem; }
+.contrib li b { color: var(--ink); }

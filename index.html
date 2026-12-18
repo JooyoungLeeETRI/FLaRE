@@ -102,6 +102,22 @@
     </details>
   </section>
 
+  <section id="contributions">
+    <h2>Contributions</h2>
+    <ol class="contrib">
+      <li><b>A spatial RDP formulation.</b> The weighted distortion splits into a uniform realism
+      floor and an excess fidelity-need field, so only the excess is a spatial-allocation problem.</li>
+      <li><b>Training-only auxiliary-decoder supervision.</b> It keeps perceptual quality improving
+      with rate as the realism codec does, where direct reconstruction supervision turns that trend
+      around.</li>
+      <li><b>FLaRE.</b> Field-conditioned latent gating and scaling allocate the excess behind a
+      fixed one-step decoding path; a controlled comparison attributes the targeting to the channel
+      split and its gate.</li>
+      <li><b>A matched-rate subjective study.</b> 37 observers prefer FLaRE over AEIC-ME and OneDC,
+      with MOS higher by 0.29&ndash;0.57.</li>
+    </ol>
+  </section>
+
   <section id="knob">
     <h2>One checkpoint, one knob</h2>
     <p>&eta; scales the field at inference time. Nothing is retrained and no field is transmitted:
