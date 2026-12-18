@@ -33,14 +33,16 @@ floor of the underlying codec. The field gates and scales a dedicated message
 group of the latent; the decoder is a single fixed one-step generator, and no
 map or mask is transmitted.
 
-## Licensing (planned)
+## Citation
 
-- Source code: **MIT**.
-- Released weights: split in two. The codec itself is MIT; the LoRA adapters for
-  the SD-Turbo denoiser and VAE decoder are a derivative work of SD-Turbo and
-  carry the **Stability AI Community License**.
-- No patent rights are granted. The technology may be covered by patents
-  co-owned by ETRI and the University-Industry Cooperation Group of Kyung Hee
-  University.
-
-The exact terms, third-party notices and attributions will accompany the code.
+```bibtex
+@inproceedings{flare2027,
+  title     = {Fidelity Where You Look, Realism Everywhere: Attention-Guided Additive
+               Fidelity Allocation for Generative Image Compression},
+  author    = {Lee, Jooyoung and Kim, Yeongwoong and Kim, Hui Yong and
+               Bae, Seong-Jun and Kang, Jungwon},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=lDD8AxQODB}
+}
+```
