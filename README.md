@@ -10,6 +10,7 @@ Jooyoung Lee<sup>1\*</sup>, Yeongwoong Kim<sup>2\*</sup>, Hui Yong Kim<sup>2</su
 <sup>\*</sup>Equal contribution.
 
 Accepted as a conference paper at **ICLR 2027** ·
+[Project page](https://jooyoungleeetri.github.io/FLaRE/) ·
 [OpenReview](https://openreview.net/forum?id=lDD8AxQODB)
 
 This is the official repository for that paper.
