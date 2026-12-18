@@ -1,0 +1,185 @@
+{
+  "generated_from": "/home/media/ljy/AEIC-Uncertainty/paper/overleaf/figs",
+  "assets": [
+    {
+      "out": "architecture.png",
+      "src": "architecture.pdf",
+      "kind": "png",
+      "src_sha256": "6e0d27b1643022deba05ef483a1be5b3a9dc4197c062a170bc5ef96f063cb537",
+      "bytes": 198218,
+      "note": "architecture diagram",
+      "size": [
+        2001,
+        681
+      ]
+    },
+    {
+      "out": "attention_preprocessing.png",
+      "src": "attention_preprocessing.pdf",
+      "kind": "png",
+      "src_sha256": "940ceb7266a969e2ba2b02ea84cc2e057f2e75093d18b45c28f95ec71390e0b2",
+      "bytes": 438004,
+      "note": "field preprocessing",
+      "size": [
+        1601,
+        630
+      ]
+    },
+    {
+      "out": "bdrate_radar.svg",
+      "src": "bdrate_radar.pdf",
+      "kind": "svg",
+      "src_sha256": "78b6d8d488f500b6b0f342d979518c97e36ee452a2bdd329782556aeb84759d7",
+      "bytes": 255624,
+      "note": "BD-rate radar"
+    },
+    {
+      "out": "dsis_screenshot.webp",
+      "src": "dsis_screenshot.png",
+      "kind": "webp",
+      "src_sha256": "67d60268055fd9508cd160f1bcd11c7d977162e35fab7b539c0f980f740efc7b",
+      "bytes": 335216,
+      "note": "DSIS study UI",
+      "size": [
+        1400,
+        591
+      ]
+    },
+    {
+      "out": "excess_terciles_main.svg",
+      "src": "excess_terciles_main.pdf",
+      "kind": "svg",
+      "src_sha256": "9787e441dfc2f59b5902aef03880e833de1e826e44e2a533f55862c9365a01fd",
+      "bytes": 106640,
+      "note": "MOS gain by excess tercile"
+    },
+    {
+      "out": "field_gallery.png",
+      "src": "field_gallery.pdf",
+      "kind": "png",
+      "src_sha256": "d936022aafc22d4c4e1908707c164d7ad105ec40c4c0a86f0ad27bee6dfdd090",
+      "bytes": 806728,
+      "note": "task-driven field gallery",
+      "size": [
+        1400,
+        1422
+      ]
+    },
+    {
+      "out": "qualitative_best.png",
+      "src": "qualitative_best.pdf",
+      "kind": "png",
+      "src_sha256": "2e27ba8928c03e3001ed07b1c5c308bb012cd05c02344da6ff563f07cdceece2",
+      "bytes": 1758541,
+      "note": "qualitative comparison; codec output",
+      "size": [
+        2401,
+        562
+      ]
+    },
+    {
+      "out": "rd_dists.svg",
+      "src": "rd_dists.pdf",
+      "kind": "svg",
+      "src_sha256": "81c8c770e1b2087816cb30911ccfd5c5f8ea9e86ae63b08027c3e71598efbaf0",
+      "bytes": 72494,
+      "note": "RD, DISTS"
+    },
+    {
+      "out": "rd_fid.svg",
+      "src": "rd_fid.pdf",
+      "kind": "svg",
+      "src_sha256": "9ccc2e9e14ae3605bb7c65d3c667d02f37a187a339357877538ccdc9abffcdaf",
+      "bytes": 67941,
+      "note": "RD, FID"
+    },
+    {
+      "out": "rd_lpips.svg",
+      "src": "rd_lpips.pdf",
+      "kind": "svg",
+      "src_sha256": "0595a1518fac9facfeefa53f0e40f918ca3a59864650bc506916b5b7b7cd10c5",
+      "bytes": 71506,
+      "note": "RD, LPIPS"
+    },
+    {
+      "out": "rd_psnr.svg",
+      "src": "rd_psnr.pdf",
+      "kind": "svg",
+      "src_sha256": "bb41e7bb9df2f509c6dbe2d0a422733dcfa2a0c74f81ab63bdff575f8cb92e1c",
+      "bytes": 75921,
+      "note": "RD, PSNR"
+    },
+    {
+      "out": "roi_rd_inregion.svg",
+      "src": "roi_rd_inregion.pdf",
+      "kind": "svg",
+      "src_sha256": "7f5bd4ec30d00cf4a452275e454744ad1e09271b742a8aa0f37a267eecc5e441",
+      "bytes": 229596,
+      "note": "in-region RD"
+    },
+    {
+      "out": "roi_rd_total.svg",
+      "src": "roi_rd_total.pdf",
+      "kind": "svg",
+      "src_sha256": "d8dc28520f468e0013abf2a853723a2923ccf2f5de97a0239df3224bf7141af4",
+      "bytes": 226978,
+      "note": "whole-image RD"
+    },
+    {
+      "out": "scale_maps.png",
+      "src": "scale_maps.pdf",
+      "kind": "png",
+      "src_sha256": "b66ebdf7ab3cf88a1ba171d2721f284a13c54e6bf7c53915f858a16d7e075f22",
+      "bytes": 253268,
+      "note": "scale maps",
+      "size": [
+        1601,
+        675
+      ]
+    },
+    {
+      "out": "subjective_mos_small.svg",
+      "src": "subjective_mos_small.pdf",
+      "kind": "svg",
+      "src_sha256": "125a008f57b2c4af1efd06dfeddf43af5d4c15eae19fc95c4a1bbcae179ab5fd",
+      "bytes": 67108,
+      "note": "subjective MOS"
+    },
+    {
+      "out": "task_face.svg",
+      "src": "task_face.pdf",
+      "kind": "svg",
+      "src_sha256": "a7b4cf65de10592eeb365399525946f2b01f79a3f3b9693f8ea562007caf21a9",
+      "bytes": 91213,
+      "note": "task metric, faces"
+    },
+    {
+      "out": "task_logo_small.svg",
+      "src": "task_logo_small.pdf",
+      "kind": "svg",
+      "src_sha256": "5294d9c796a92b7cfea8059c55bc6fa964fc7c22c332fdc6dcc6aaed5c5469f7",
+      "bytes": 102201,
+      "note": "task metric, logos"
+    },
+    {
+      "out": "task_plate_small.svg",
+      "src": "task_plate_small.pdf",
+      "kind": "svg",
+      "src_sha256": "5142b5781659eb4df54ff0686887343a4d27f363713c4bc58c3a3d5fcd5acccc",
+      "bytes": 121691,
+      "note": "task metric, plates"
+    },
+    {
+      "out": "teaser_mit.png",
+      "src": "teaser_mit.pdf",
+      "kind": "png",
+      "src_sha256": "e1d000d067b4309fe9605d7c3f2eadb0e4d1cf42967df29654c1f967196b5908",
+      "bytes": 2281428,
+      "note": "teaser; codec output",
+      "size": [
+        2000,
+        838
+      ]
+    }
+  ]
+}
