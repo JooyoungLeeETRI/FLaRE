@@ -37,7 +37,7 @@
     pick(first || 0);
   }
 
-  fetch("data/samples.json?v=2db2da9").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("data/samples.json?v=3").then(function (r) { return r.json(); }).then(function (d) {
     // ---- teaser: choose the codec on the right ----
     var t = document.querySelector("#cmp-teaser .cmp-stage");
 
@@ -52,14 +52,14 @@
     var cropBox = document.getElementById("teaser-crops");
     // Row labels sit in their own column; a second copy heads the second row on narrow screens.
     function rowLabels(i) {
-      return '<div class="crop-labels' + (i ? " crop-labels-wrap" : "") + '"><span>GT</span><span>TESTED</span></div>';
+      return '<div class="crop-labels' + (i ? " crop-labels-wrap" : "") + '"><span>GT</span><span class="crop-lab-rec"></span></div>';
     }
     cropBox.innerHTML = d.teaser.rois.map(function (r, i) {
       return (i % 3 === 0 ? rowLabels(i) : "") +
              '<div class="crop-pair">' + cell(d.teaser.gt, r, "crop-gt") +
              cell(d.teaser.codecs[0].src, r, "crop-rec") + "</div>";
-    }).join("") + '<p class="crop-key">Tested: <span id="crop-name"></span></p>';
-    var recs = cropBox.querySelectorAll(".crop-rec img"), cropName = document.getElementById("crop-name");
+    }).join("");
+    var recs = cropBox.querySelectorAll(".crop-rec img"), recLabs = cropBox.querySelectorAll(".crop-lab-rec");
     d.teaser.rois.forEach(function (r) {
       var o = document.createElement("div"); o.className = "cmp-roi";
       o.style.cssText = "left:" + r[0] / W * 100 + "%;top:" + r[1] / H * 100 + "%;width:" +
@@ -76,7 +76,7 @@
                        (c.note ? " <small>(" + c.note + ")</small>" : ""),
           function () {
             recs.forEach(function (im) { im.src = c.src; });
-            cropName.innerHTML = c.label + " &middot; " + c.bpp.toFixed(3) + " bpp";
+            recLabs.forEach(function (l) { l.innerHTML = c.label + "<br><b>" + c.bpp.toFixed(3) + " bpp</b>"; });
           });
       });
 
