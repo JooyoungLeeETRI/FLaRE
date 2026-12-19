@@ -50,10 +50,15 @@
         (W / s * 100) + "%;left:" + (-r[0] / s * 100) + "%;top:" + (-r[1] / s * 100) + '%"></span>';
     }
     var cropBox = document.getElementById("teaser-crops");
-    cropBox.innerHTML = d.teaser.rois.map(function (r) {
-      return '<div class="crop-pair">' + cell(d.teaser.gt, r, "crop-gt") +
+    // Row labels sit in their own column; a second copy heads the second row on narrow screens.
+    function rowLabels(i) {
+      return '<div class="crop-labels' + (i ? " crop-labels-wrap" : "") + '"><span>GT</span><span>TESTED</span></div>';
+    }
+    cropBox.innerHTML = d.teaser.rois.map(function (r, i) {
+      return (i % 3 === 0 ? rowLabels(i) : "") +
+             '<div class="crop-pair">' + cell(d.teaser.gt, r, "crop-gt") +
              cell(d.teaser.codecs[0].src, r, "crop-rec") + "</div>";
-    }).join("") + '<p class="crop-key">Top: original &middot; bottom: <span id="crop-name"></span></p>';
+    }).join("") + '<p class="crop-key">Tested: <span id="crop-name"></span></p>';
     var recs = cropBox.querySelectorAll(".crop-rec img"), cropName = document.getElementById("crop-name");
     d.teaser.rois.forEach(function (r) {
       var o = document.createElement("div"); o.className = "cmp-roi";
