@@ -52,47 +52,8 @@
   "rung": "lam8",
   "scenes": [
    {
-    "key": "mit",
-    "label": "Scene 1",
-    "gt": "samples/eta_mit_gt.webp",
-    "w": 1024,
-    "h": 768,
-    "steps": [
-     {
-      "eta": 0.0,
-      "src": "samples/eta_mit_eta00.webp",
-      "bpp": 0.0238
-     },
-     {
-      "eta": 0.2,
-      "src": "samples/eta_mit_eta02.webp",
-      "bpp": 0.0374
-     },
-     {
-      "eta": 0.4,
-      "src": "samples/eta_mit_eta04.webp",
-      "bpp": 0.0408
-     },
-     {
-      "eta": 0.6,
-      "src": "samples/eta_mit_eta06.webp",
-      "bpp": 0.0452
-     },
-     {
-      "eta": 0.8,
-      "src": "samples/eta_mit_eta08.webp",
-      "bpp": 0.0501
-     },
-     {
-      "eta": 1.0,
-      "src": "samples/eta_mit_eta10.webp",
-      "bpp": 0.0551
-     }
-    ]
-   },
-   {
     "key": "kodim14",
-    "label": "Scene 2",
+    "label": "Scene 1",
     "gt": "samples/eta_kodim14_gt.webp",
     "w": 768,
     "h": 512,
@@ -126,6 +87,45 @@
       "eta": 1.0,
       "src": "samples/eta_kodim14_eta10.webp",
       "bpp": 0.0613
+     }
+    ]
+   },
+   {
+    "key": "mit",
+    "label": "Scene 2",
+    "gt": "samples/eta_mit_gt.webp",
+    "w": 1024,
+    "h": 768,
+    "steps": [
+     {
+      "eta": 0.0,
+      "src": "samples/eta_mit_eta00.webp",
+      "bpp": 0.0238
+     },
+     {
+      "eta": 0.2,
+      "src": "samples/eta_mit_eta02.webp",
+      "bpp": 0.0374
+     },
+     {
+      "eta": 0.4,
+      "src": "samples/eta_mit_eta04.webp",
+      "bpp": 0.0408
+     },
+     {
+      "eta": 0.6,
+      "src": "samples/eta_mit_eta06.webp",
+      "bpp": 0.0452
+     },
+     {
+      "eta": 0.8,
+      "src": "samples/eta_mit_eta08.webp",
+      "bpp": 0.0501
+     },
+     {
+      "eta": 1.0,
+      "src": "samples/eta_mit_eta10.webp",
+      "bpp": 0.0551
      }
     ]
    }

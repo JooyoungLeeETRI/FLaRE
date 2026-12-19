@@ -18,7 +18,7 @@ TEASER = [("FLaRE (Ours)", "flare.png", 0.038, ""), ("AEIC-ME", "aeic_me.png", 0
           ("OneDC", "onedc.png", 0.045, ""), ("DiT-IC", "ditic.png", 0.058, ""),
           ("DiffC", "diffc.png", 0.039, ""), ("VTM", "vtm.png", 0.040, ""),
           ("PerCo (SD)", "perco.png", 0.127, "512x512 input, resized for display")]
-SCENES = [("mit", "Scene 1"), ("kodim14", "Scene 2")]
+SCENES = [("kodim14", "Scene 1"), ("mit", "Scene 2")]
 
 
 def save(img, dst):
