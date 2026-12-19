@@ -10,7 +10,7 @@
   document.querySelectorAll(".cmp-stage").forEach(wire);
 
   // Swap the right-hand image only once the new one has loaded, so the stage never blanks.
-  function swap(stage, src, tagHtml) {
+  function swap(stage, src, tagHtml, onReady) {
     var b = stage.querySelector(".cmp-b"), tag = stage.querySelector(".cmp-tag-r");
     tag.innerHTML = tagHtml;
     stage.classList.add("is-loading");
@@ -19,6 +19,7 @@
     im.onload = function () {
       if (stage._want !== src) return;
       b.src = src; stage.classList.remove("is-loading");
+      if (onReady) onReady();
     };
     im.src = src;
   }
@@ -39,6 +40,27 @@
   fetch("data/samples.json").then(function (r) { return r.json(); }).then(function (d) {
     // ---- teaser: choose the codec on the right ----
     var t = document.querySelector("#cmp-teaser .cmp-stage");
+
+    // Close-ups: each cell shows one region of the full image, placed by percentages, so no
+    // separate crop files exist and the pixels are the same ones the slider shows.
+    var W = d.teaser.w, H = d.teaser.h, line = t.querySelector(".cmp-line");
+    function cell(src, r, cls) {
+      var s = r[2] - r[0];
+      return '<span class="crop ' + cls + '"><img src="' + src + '" alt="" style="width:' +
+        (W / s * 100) + "%;left:" + (-r[0] / s * 100) + "%;top:" + (-r[1] / s * 100) + '%"></span>';
+    }
+    var cropBox = document.getElementById("teaser-crops");
+    cropBox.innerHTML = d.teaser.rois.map(function (r) {
+      return '<div class="crop-pair">' + cell(d.teaser.gt, r, "crop-gt") +
+             cell(d.teaser.codecs[0].src, r, "crop-rec") + "</div>";
+    }).join("") + '<p class="crop-key">Top: original &middot; bottom: <span id="crop-name"></span></p>';
+    var recs = cropBox.querySelectorAll(".crop-rec img"), cropName = document.getElementById("crop-name");
+    d.teaser.rois.forEach(function (r) {
+      var o = document.createElement("div"); o.className = "cmp-roi";
+      o.style.cssText = "left:" + r[0] / W * 100 + "%;top:" + r[1] / H * 100 + "%;width:" +
+        (r[2] - r[0]) / W * 100 + "%;height:" + (r[3] - r[1]) / H * 100 + "%";
+      t.insertBefore(o, line);
+    });
     buttons(document.querySelector("#cmp-teaser .cmp-opts"),
       d.teaser.codecs.map(function (c) {
         return { html: c.label + "<small>" + c.bpp.toFixed(3) + "</small>" };
@@ -46,7 +68,11 @@
       function (i) {
         var c = d.teaser.codecs[i];
         swap(t, c.src, c.label + " &middot; <b>" + c.bpp.toFixed(3) + " bpp</b>" +
-                       (c.note ? " <small>(" + c.note + ")</small>" : ""));
+                       (c.note ? " <small>(" + c.note + ")</small>" : ""),
+          function () {
+            recs.forEach(function (im) { im.src = c.src; });
+            cropName.innerHTML = c.label + " &middot; " + c.bpp.toFixed(3) + " bpp";
+          });
       });
 
     // ---- eta sweep: choose the scene and the step ----

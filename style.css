@@ -357,3 +357,20 @@ details.abs p { color: var(--ink-2); margin-top: 0.8rem; font-size: 0.95rem; }
 .contrib { margin: 0; padding-left: 1.3rem; color: var(--ink-2); }
 .contrib li { margin-bottom: 0.6rem; }
 .contrib li b { color: var(--ink); }
+
+/* teaser close-ups: the paper's six crop regions, original above the selected codec */
+.cmp-roi {
+  position: absolute; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.5);
+  pointer-events: none;
+}
+.crops { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 0.9rem; }
+.crop-pair { display: grid; gap: 3px; }
+.crop {
+  position: relative; display: block; aspect-ratio: 1; overflow: hidden;
+  border-radius: 4px; background: #111;
+}
+.crop img { position: absolute; max-width: none; height: auto; }
+.crop-key { grid-column: 1 / -1; margin: 0.2rem 0 0; text-align: center; font-size: 0.86rem; color: var(--ink-2); }
+@media (max-width: 680px) {
+  .crops { grid-template-columns: repeat(3, 1fr); }
+}
