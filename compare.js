@@ -37,7 +37,7 @@
     pick(first || 0);
   }
 
-  fetch("data/samples.json?v=3").then(function (r) { return r.json(); }).then(function (d) {
+  fetch("data/samples.json?v=4").then(function (r) { return r.json(); }).then(function (d) {
     // ---- teaser: choose the codec on the right ----
     var t = document.querySelector("#cmp-teaser .cmp-stage");
 

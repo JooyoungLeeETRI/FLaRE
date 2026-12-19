@@ -371,7 +371,7 @@ details.abs p { color: var(--ink-2); margin-top: 0.8rem; font-size: 0.95rem; }
   font: 600 0.72rem/1.25 var(--sans); letter-spacing: 0.08em; color: var(--muted);
   white-space: nowrap; overflow: hidden;
 }
-.crop-lab-rec { letter-spacing: 0.02em; color: var(--ink-2); }
+.crop-labels .crop-lab-rec { letter-spacing: 0.02em; color: var(--ink-2); }
 .crop-lab-rec b { font-family: var(--mono); font-weight: 500; color: var(--muted); }
 .crop-pair { display: grid; gap: 3px; }
 .crop {
