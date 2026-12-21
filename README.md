@@ -10,6 +10,7 @@ Jooyoung Lee<sup>1\*</sup>, Yeongwoong Kim<sup>2\*</sup>, Hui Yong Kim<sup>2</su
 <sup>\*</sup>Equal contribution.
 
 Accepted as a conference paper at **ICLR 2027** ·
+[Paper (arXiv)](https://arxiv.org/abs/2612.30178) ·
 [Project page](https://jooyoungleeetri.github.io/FLaRE/) ·
 [OpenReview](https://openreview.net/forum?id=lDD8AxQODB)
 
@@ -44,6 +45,8 @@ map or mask is transmitted.
                Bae, Seong-Jun and Kang, Jungwon},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027},
+  eprint    = {2612.30178},
+  archivePrefix = {arXiv},
   url       = {https://openreview.net/forum?id=lDD8AxQODB}
 }
 ```
